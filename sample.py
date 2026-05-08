@@ -1,5 +1,6 @@
 ################################################################
 # https://gemini.google.com/share/0387d329f0d5
+# https://oct2py.readthedocs.io/en/latest
 # https://github.com/WillRWhite/oct2py
 # https://github.com/WillRWhite/Octave
 #
@@ -16,15 +17,21 @@
 # (octave_env)> pip install oct2py
 ################################################################
 
-
 import os
 from oct2py import Oct2Py
 import numpy as np
 
-# SET THE OCTAVE-CLI.EXE
-octave = r'C:\Program Files\GNU Octave\Octave-10.2.0\mingw64\bin\octave-cli.exe'
+#Configure the logger to output to your terminal (stdout)
+#logging.basicConfig(stream=sys.stdout, level=logging.DEBUG, format='%(levelname)s:%(name)s:%(message)s')
+
+# SET UP THE OCTAVE-CLI.EXE
+#octave = r'C:\Program Files\GNU Octave\Octave-10.2.0\mingw64\bin\octave-cli.exe'
 # octave = 'C:/Program Files/GNU Octave/Octave-10.2.0/mingw64/bin/octave-cli.exe'
-oc = Oct2Py(executable=octave)
+#oc = Oct2Py(executable=octave)
+
+# This is all that is needed if octave-cli.exe is on the path:
+oc = Oct2Py()
+
 # Test if it works
 print(oc.eval('"The bridge is working!"'))
 
