@@ -1,4 +1,8 @@
 ################################################################
+# https://gemini.google.com/share/0387d329f0d5
+# https://github.com/WillRWhite/oct2py
+# https://github.com/WillRWhite/Octave
+#
 # Add octave-cli.exe to the Windows path:
 # C:\Program Files\GNU Octave\Octave-10.2.0\mingw64\bin\
 #
@@ -12,30 +16,27 @@
 # (octave_env)> pip install oct2py
 ################################################################
 
+
 import os
 from oct2py import Oct2Py
 import numpy as np
 
-
-# Option A: Using raw string (r'...')
+# SET THE OCTAVE-CLI.EXE
 octave = r'C:\Program Files\GNU Octave\Octave-10.2.0\mingw64\bin\octave-cli.exe'
-
-# Option B: Using forward slashes
 # octave = 'C:/Program Files/GNU Octave/Octave-10.2.0/mingw64/bin/octave-cli.exe'
-
 oc = Oct2Py(executable=octave)
-
 # Test if it works
 print(oc.eval('"The bridge is working!"'))
 
+# THIS DOES NOT WORK (USE OCTAVE LOGS?)
 # This redirects Octave's internal output so Python can see it
 #oc.eval('disp("Manual Check")', verbose=True)
 
+# GENERAL FUNCTIONALLITY
+# ----------------------
 # This assigns a value to a Python variable
 result = oc.eval('5 + 5')
-
-print(result)
-# Output: 10.0
+print(f"The result should be 10: result = {result}")
 
 # 1. Create a NumPy array in Python
 data = np.array([1, 2, 3, 4, 5])
@@ -51,18 +52,23 @@ squared_data = oc.pull('y')
 print(f"Original: {data}")
 print(f"Squared by Octave: {squared_data}")
 
+# CLLAING M FILES
+# ---------------
 
+# Set the search path if necessary
+#oc.addpath(os.getcwd())
 
 # List all directories Octave is currently searching
 print("Octave Search Path:", oc.eval('path'))
 
 # Check if Octave can find the file by name
+existence = oc.eval('exist("add_two.m")')
+print(f"Does Octave see the function 'add_two.m' (Expected 2 or 3): {int(existence)}")
+print(f"This is the result of calling the 'add_two.m'file {oc.add_two(5)}")
+
 existence = oc.eval('exist("octave_function.m")')
-print(f"Does Octave see the function? (Expected 2 or 3): {existence}")
-
-
-
-#current_dir = os.getcwd()
-#oc.addpath(current_dir)
+print(f"Does Octave see the function 'octave_function' (Expected 2 or 3): {int(existence)}")
 result = oc.octave_function(10, 20)
-#print(f"This is the result of calling the m file {result}")
+print(f"This is the result of calling the 'octave_fumction.m' file {result}")
+
+
